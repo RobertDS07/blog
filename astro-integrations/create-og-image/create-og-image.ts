@@ -2,12 +2,14 @@ import type { AstroIntegration } from "astro";
 import * as fs from "fs/promises";
 import puppeteer from "puppeteer";
 
+const SITE_NAME_SUFFIX = / · Robert Damaceno$/;
+
 const getPageTitle = async (path: string) => {
   const currentPageHtml = await fs.readFile(path, "utf-8");
   const pageTitleMatch = currentPageHtml.match(/(?<=<title>).+?(?=<\/title>)/);
   const pageTitle = pageTitleMatch?.[0] ?? "";
 
-  return pageTitle;
+  return pageTitle.replace(SITE_NAME_SUFFIX, "");
 };
 
 const getTemplateStylesheetPath = (templatePageHtml: string) => {
@@ -56,37 +58,43 @@ const createOgImage = (): AstroIntegration => ({
       )}`;
 
       const browser = await puppeteer.launch({
+        headless: "new",
         args: ["--no-sandbox", "--disable-setuid-sandbox"],
       });
 
       const pathToSaveOgImages = await createDirectoryToOgs(IMAGES_BASE_PATH);
 
-      for (const pageData of routes) {
-        const internalPagePath = Array.isArray(pageData.distURL)
-          ? (pageData.distURL[0] as any)?.pathname
-          : (pageData.distURL as any)?.pathname;
+      const internalPagePaths = routes
+        .flatMap((pageData) =>
+          Array.isArray(pageData.distURL)
+            ? pageData.distURL
+            : [pageData.distURL as URL | undefined],
+        )
+        .map((distURL) => distURL?.pathname)
+        .filter((pathname): pathname is string =>
+          Boolean(pathname?.endsWith(".html")),
+        );
 
-        if (!internalPagePath) {
-          continue;
-        }
-
+      for (const internalPagePath of internalPagePaths) {
         const pageTitle = await getPageTitle(internalPagePath);
         const filledTemplate = fillTemplate(templatePageHtml, pageTitle);
 
         const ogImageName = getOgImageName(internalPagePath);
 
         const page = await browser.newPage();
-        await page.setContent(filledTemplate);
-        await page.addStyleTag({ path: templateStylesheetPath });
-        await page.waitForNetworkIdle();
         await page.setViewport({
           width: 1260,
           height: 630,
         });
+        await page.setContent(filledTemplate);
+        await page.addStyleTag({ path: templateStylesheetPath });
+        await page.waitForNetworkIdle();
+        await page.evaluate(() => document.fonts.ready);
         await page.screenshot({
           path: `${pathToSaveOgImages}${ogImageName}.png`,
           encoding: "binary",
         });
+        await page.close();
       }
 
       await browser.close();
