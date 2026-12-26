@@ -25,10 +25,12 @@
   },
   "dependencies": {
     "@astrojs/mdx": "4.3.3",
+    "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.4.2",
     "@astrojs/solid-js": "5.1.0",
     "@astrojs/tailwind": "6.0.2",
     "@astrojs/ts-plugin": "1.10.4",
+    "@fontsource-variable/hanken-grotesk": "6.0.0",
     "astro": "5.12.9",
     "class-variance-authority": "0.6.0",
     "date-fns": "3.3.1",

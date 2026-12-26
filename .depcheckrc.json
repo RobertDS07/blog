@@ -13,7 +13,9 @@
     "puppeteer",
     "jsdom",
     "@astrojs/check",
-    "prettier-plugin-astro"
+    "prettier-plugin-astro",
+    "@astrojs/rss",
+    "@fontsource-variable/hanken-grotesk"
   ],
   "parsers": {
     "**/*.cjs": "es6",
