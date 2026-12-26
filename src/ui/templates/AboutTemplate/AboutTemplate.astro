@@ -1,272 +1,174 @@
 ---
 import { format } from "date-fns";
-import MyProfilePicture from "public/images/profile-picture/robert-damaceno-full-body.png";
+import { ptBR } from "date-fns/locale";
+import MyPortrait from "public/images/profile-picture/robert-damaceno-full-body.png";
 
 import BaseLayout from "@ui/layouts/BaseLayout/BaseLayout.astro";
 
-import Icon from "@ui/atoms/Icon/Icon";
+import SocialLinks from "@ui/molecules/SocialLinks/SocialLinks.astro";
 
-import { EXPERIENCES_CONTENT, WORK_CONTENT } from "./const";
+import { RESUME_LINK } from "@ui/organisms/Navbar/const";
+
+import {
+  EXPERIENCES_CONTENT,
+  LANGUAGES,
+  STACK_CONTENT,
+  WORK_CONTENT,
+} from "./const";
+
+const formatPeriodDate = (date: Date) =>
+  format(date, "MMM yyyy", { locale: ptBR });
+
+const sectionTitle = "text-[1.35rem] font-semibold tracking-[-0.015em]";
+const sectionGrid =
+  "grid gap-6 border-t-2 border-ink pt-6 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-16";
 ---
 
 <BaseLayout
-  pageTitle="About"
+  pageTitle="Sobre"
   selectedNavLink="ABOUT"
   meta={{
-    description: "",
+    description:
+      "Robert Damaceno é engenheiro fullstack sênior e tech lead de DevEx e IA na teceo. Trabalha com TypeScript, React e Node desde 2020.",
   }}
 >
-  <div class="flex flex-col gap-6 pb-8 pt-4 xl:px-11">
-    <section class="flex flex-col gap-4 lg:flex-row-reverse xl:gap-64">
-      <div class="flex flex-col gap-4">
-        <div class="flex flex-col items-center gap-2 lg:hidden">
-          <h1 class="text-2xl font-extralight uppercase tracking-wider">
-            Robert Damaceno
-          </h1>
+  <div class="wrap flex flex-col gap-20 md:gap-28">
+    <section
+      class="grid gap-10 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:gap-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]"
+    >
+      <div class="max-w-[42rem]">
+        <h1 class="display">Sobre</h1>
 
-          <h2 class="font-extralight uppercase tracking-wide">
-            Software Engineer
-          </h2>
+        <div class="mt-8 flex flex-col gap-5 text-[1.125rem] leading-relaxed">
+          <p>
+            Oi! Sou o Robert, engenheiro fullstack. Comecei a programar no
+            ensino médio, em 2020, e desde então trabalho com TypeScript, React
+            e Node, passando por times pequenos, freelas e produtos grandes.
+          </p>
+          <p>
+            Hoje sou tech lead na <strong class="font-semibold">teceo</strong>,
+            uma plataforma B2B de vendas pra marcas de moda. Lidero o time que
+            cuida da base que o resto da plataforma consome (autenticação,
+            permissões, notificações, design system) e a frente de developer
+            experience e IA da engenharia: agentes, skills e fluxos que ajudam o
+            time a escrever, revisar e documentar código.
+          </p>
+          <p>
+            O que mais me move é cultura de engenharia. Em praticamente todo
+            lugar que passei acabei puxando code review, boas práticas e
+            processos que ajudam mais do que atrapalham. Agora o desafio é fazer
+            isso com IA no meio, sem confundir velocidade com produtividade.
+          </p>
+          <p>
+            Aqui eu escrevo sobre o que tô aprendendo nesse caminho. Fora das
+            telas, gosto de xadrez, CS e skate.
+          </p>
         </div>
 
-        <div class="flex flex-col items-center gap-6 lg:items-start">
-          <img
-            src={MyProfilePicture.src}
-            alt="My photo (Robert)"
-            class="h-40 w-40 rounded-3xl object-cover object-top shadow-md shadow-purple-main lg:h-64 lg:min-w-64"
-          />
-
-          <div class="flex gap-6 text-white-50 lg:flex-col lg:gap-4">
-            <a
-              class="flex items-center gap-3"
-              target="_blank"
-              href={import.meta.env.PUCLIC_MY_GITHUB_URL}
-              rel="noopener noreferrer"
-              title="Link to my Github"
-            >
-              <Icon type="github" />
-              <span class="hidden lg:block"
-                >Follow on <span class="text-red-400">GitHub</span></span
-              >
-            </a>
-
-            <a
-              class="flex items-center gap-3"
-              target="_blank"
-              href={import.meta.env.PUCLIC_MY_LINKEDIN_URL}
-              rel="noopener noreferrer"
-              title="Link to my linkedin"
-            >
-              <Icon type="linkedin" />
-              <span class="hidden lg:block"
-                >Follow on <span class="text-red-400">Linkedin</span></span
-              >
-            </a>
-
-            <a
-              class="flex items-center gap-3"
-              target="_blank"
-              href={import.meta.env.PUCLIC_MY_TWITTER_URL}
-              rel="noopener noreferrer"
-              title="Link to my twitter"
-            >
-              <Icon type="twitter" />
-              <span class="hidden lg:block"
-                >Follow on <span class="text-red-400">Twitter</span></span
-              >
-            </a>
-
-            <a
-              class="flex items-center gap-3"
-              href={`mailto:${import.meta.env.PUCLIC_MY_EMAIL}`}
-              title="Link to send me a email"
-            >
-              <Icon type="mailIcon" />
-              <span class="hidden text-red-400 underline lg:block"
-                >robertdamacenobob@gmail.com</span
-              ></a
-            >
+        <dl class="mt-10 grid gap-6 xs:grid-cols-3">
+          <div>
+            <dt class="text-[0.95rem] text-muted">Base</dt>
+            <dd class="mt-1 font-semibold">Porto Alegre, RS</dd>
           </div>
-        </div>
+          <div>
+            <dt class="text-[0.95rem] text-muted">Programando desde</dt>
+            <dd class="mt-1 font-semibold">2020</dd>
+          </div>
+          <div>
+            <dt class="text-[0.95rem] text-muted">Idiomas</dt>
+            <dd class="mt-1 font-semibold">
+              {
+                LANGUAGES.map((language) => (
+                  <span class="block">{language}</span>
+                ))
+              }
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      <div class="flex flex-col gap-2">
-        <div class="hidden flex-col lg:flex">
-          <h1
-            class="text-2xl font-extralight uppercase tracking-wider lg:text-3xl"
+      <aside class="flex flex-col gap-6">
+        <img
+          src={MyPortrait.src}
+          width={MyPortrait.width}
+          height={MyPortrait.height}
+          alt="Robert de boné e cachecol verde e amarelo, numa rua com palmeiras"
+          class="aspect-[4/5] w-full max-w-[18rem] rounded-lg object-cover object-top md:max-w-none"
+        />
+        <div>
+          <SocialLinks />
+          <a
+            class="lnk mt-2 inline-block font-medium"
+            href={RESUME_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            Robert Damaceno
-          </h1>
-
-          <h2 class="font-extralight uppercase tracking-wide">
-            Software Engineer
-          </h2>
+            Baixar currículo <span aria-hidden="true">↗</span>
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
         </div>
-
-        <p class="text-sm">
-          Olá, tudo bem? É um prazer tê-lo(a) aqui! Meu nome é <span
-            class="text-red-400">Robert</span
-          >, como você já deve ter percebido (haha), e sou um <span
-            class="text-red-400">desenvolvedor Full Stack</span
-          >. Desde que comecei no mundo da programação, cada dia que passa me
-          apaixono ainda mais por esta área. Iniciei minha jornada no ensino
-          médio, em fevereiro de 2020, e desde então venho <span
-            class="text-red-400"
-            >crescendo tanto profissionalmente quanto pessoalmente.</span
-          >
-
-          <br /><br />
-
-          Ao longo da minha carreira, tive diversas oportunidades que me
-          desafiaram a <span class="text-red-400"
-            >aprender e me desenvolver continuamente</span
-          >. Desde o meu primeiro emprego, fui incentivado a expandir meus
-          conhecimentos, passando de <span class="text-red-400"
-            >JavaScript e React</span
-          > para trabalhar com <span class="text-red-400">Python e Dart</span>.
-          No meu segundo emprego, explorei o universo do <span
-            class="text-red-400">React Native</span
-          >, que, apesar de semelhante ao React, também apresenta suas
-          peculiaridades. Em ambas oportunidades, consegui desempenhar um <span
-            class="text-red-400"
-            >ótimo trabalho, entregando resultados de qualidade.</span
-          >
-
-          <br /><br />
-
-          Em meu terceiro emprego, participei da arquitetura de um novo produto
-          em <span class="text-red-400">colaboração com colegas</span>,
-          unificando nossos principais produtos em um só. Contribuí na
-          arquitetura do banco de dados e na migração de uma API monolítica para
-          uma arquitetura modular de monolito. Além disso, aprimorei a estrutura
-          de engenharia da empresa, introduzindo práticas de <span
-            class="text-red-400">code review e melhorias nos processos.</span
-          >
-
-          <br /><br />
-
-          Ao longo de toda a minha jornada na programação, trabalhei com
-          diversas tecnologias, como JavaScript, <span class="text-red-400"
-            >TypeScript</span
-          >, Python, <span class="text-red-400">NodeJs</span>,
-          <span class="text-red-400">ReactJs</span>, React Native, <span
-            class="text-red-400">NextJs</span
-          >, <span class="text-red-400">NestJs</span>, Tailwindcss, Material-UI,
-          Angular, entre outras.
-
-          <br /><br />
-
-          Além da minha <span class="text-red-400">paixão pela programação</span
-          >, tenho uma vida além das telas. Apesar de às vezes esquecer disso (o
-          que me arrependo muito), gosto de xadrez, <span class="text-red-400"
-            >CS:GO</span
-          >, skate e, principalmente, curtir a vida com meus <span
-            class="text-red-400">amigos e família.</span
-          >
-
-          <br /><br />
-
-          Aqui neste espaço, pretendo <span class="text-red-400"
-            >compartilhar minhas experiências, conhecimentos e aprendizados na
-            área de desenvolvimento Full Stack</span
-          >. Valorizo a cultura e a qualidade da engenharia nos ambientes de
-          trabalho e acredito que o compartilhamento de ideias e experiências é
-          fundamental para o <span class="text-red-400"
-            >crescimento coletivo.</span
-          >
-
-          <br /><br />
-
-          Espero que você se sinta <span class="text-red-400">inspirado(a)</span
-          > a aprender e crescer junto comigo nesta jornada tecnológica. Seja bem-vindo(a)
-          e vamos explorar juntos o <span class="text-red-400"
-            >fascinante mundo da programação!</span
-          >
-        </p>
-      </div>
+      </aside>
     </section>
 
-    <div class="flex justify-between py-4 text-sm font-semibold lg:text-base">
-      <p class="text-left">
-        <span class="text-white-500">Based in</span><br />
-        Porto Alegre
-      </p>
+    <section aria-labelledby="experiencia" class={sectionGrid}>
+      <h2 id="experiencia" class={sectionTitle}>Experiência</h2>
 
-      <p class="text-center">
-        <span class="text-white-500">Experience</span><br />
-        +4 years
-      </p>
-
-      <p class="text-right">
-        <span class="text-white-500">Date of birth</span><br />
-        31/01/2002
-      </p>
-    </div>
-
-    <section class="flex flex-col gap-6">
-      <h1 class="text-2xl font-extralight uppercase tracking-wider lg:text-3xl">
-        Work
-      </h1>
-
-      <div
-        class="flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:justify-between"
-      >
+      <ol class="flex max-w-[46rem] flex-col divide-y divide-line">
         {
           WORK_CONTENT.map((content) => (
-            <article class="flex flex-col gap-2 lg:w-[45%]">
-              <p class="text-xs font-light text-gray-400 lg:text-base">
-                {format(content.startedAt, "MMM yyyy")} -{" "}
-                {content.exitedAt
-                  ? format(content.exitedAt, "MMM yyyy")
-                  : "Current"}
+            <li class="grid gap-2 py-6 first:pt-1 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-6">
+              <p class="text-[0.95rem] tabular-nums text-muted">
+                {formatPeriodDate(content.startedAt)} –{" "}
+                {content.exitedAt ? formatPeriodDate(content.exitedAt) : "hoje"}
               </p>
-
-              <h2 class="font-semibold lg:text-lg">{content.companyName}</h2>
-
-              <h3 class="text-xs font-light text-gray-400 lg:text-base">
-                {content.position} - {content.technologiesUsed.join(", ")}.
-              </h3>
-
-              <h4 class="text-xs text-gray-400 lg:text-base">
-                {content.overview}
-              </h4>
-            </article>
+              <div>
+                <h3 class="text-[1.15rem] font-semibold leading-snug">
+                  {content.companyName}
+                </h3>
+                <p class="text-muted">{content.position}</p>
+                <ul class="mt-3 flex list-disc flex-col gap-1.5 pl-5 marker:text-muted">
+                  {content.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
           ))
         }
-      </div>
+      </ol>
     </section>
 
-    <div class="flex justify-between py-4">
-      <Icon type="nest" class="text-red-400 lg:h-14 lg:w-14" />
-      <Icon type="react" class="text-red-400 lg:h-14 lg:w-14" />
-      <Icon type="tailwind" class="text-red-400 lg:h-14 lg:w-14" />
-      <Icon type="typescript" class="text-red-400 lg:h-14 lg:w-14" />
-    </div>
+    <section aria-labelledby="stack" class={sectionGrid}>
+      <h2 id="stack" class={sectionTitle}>Stack</h2>
 
-    <section class="flex flex-col gap-6">
-      <h1 class="text-2xl font-extralight uppercase tracking-wider lg:text-3xl">
-        Experiences
-      </h1>
-
-      <div
-        class="flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:justify-between"
-      >
+      <dl class="grid max-w-[46rem] gap-x-10 gap-y-6 sm:grid-cols-2">
         {
-          EXPERIENCES_CONTENT.map((content) => (
-            <article class="flex flex-col gap-2 lg:w-[45%]">
-              <h2 class="font-semibold lg:text-lg">{content.projectName}</h2>
-
-              <h3 class="text-xs font-light text-gray-400 lg:text-sm">
-                {content.technologiesUsed.join(", ")}
-              </h3>
-
-              <h4 class="text-xs text-gray-400 lg:text-sm">
-                {content.overview}
-              </h4>
-            </article>
+          STACK_CONTENT.map((stack) => (
+            <div>
+              <dt class="text-[0.95rem] text-muted">{stack.area}</dt>
+              <dd class="mt-1 font-medium">{stack.items.join(", ")}</dd>
+            </div>
           ))
         }
-      </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="projetos" class={sectionGrid}>
+      <h2 id="projetos" class={sectionTitle}>Projetos de antes</h2>
+
+      <ul class="grid max-w-[46rem] gap-x-10 gap-y-7 sm:grid-cols-2">
+        {
+          EXPERIENCES_CONTENT.map((content) => (
+            <li>
+              <h3 class="font-semibold">{content.projectName}</h3>
+              <p class="text-[0.95rem] text-muted">
+                {content.technologiesUsed.join(", ")}
+              </p>
+              <p class="mt-1.5">{content.overview}</p>
+            </li>
+          ))
+        }
+      </ul>
     </section>
   </div>
 </BaseLayout>
