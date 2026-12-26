@@ -1,0 +1,28 @@
+---
+import { groupByYear } from "@utils/date";
+
+import PostListItem from "@ui/molecules/PostListItem/PostListItem.astro";
+
+import { type Props } from "./postList.interface";
+
+const { posts } = Astro.props;
+
+const groups = groupByYear(posts, (post) => post.createdAt);
+---
+
+<div class="flex flex-col gap-10">
+  {
+    groups.map((group) => (
+      <section aria-label={`Escritos de ${group.year}`}>
+        <h3 class="text-[0.95rem] font-semibold tabular-nums text-muted">
+          {group.year}
+        </h3>
+        <ul class="mt-1 divide-y divide-line border-b border-line">
+          {group.items.map((post) => (
+            <PostListItem {...post} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

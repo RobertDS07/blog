@@ -2,24 +2,19 @@ import type { NavData } from "./navbar.interface";
 
 export const NAV_DATA: NavData[] = [
   {
-    id: "HOME",
-    href: "/",
-    text: "Home",
+    id: "BLOG",
+    href: "/blog",
+    text: "Escritos",
+  },
+  {
+    id: "ABOUT",
+    href: "/about",
+    text: "Sobre",
   },
   {
     id: "FEEDBACKS",
     href: "/feedbacks",
     text: "Feedbacks",
-  },
-  {
-    id: "BLOG",
-    href: "/blog",
-    text: "Blog",
-  },
-  {
-    id: "ABOUT",
-    href: "/about",
-    text: "About",
   },
 ];
 

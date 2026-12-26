@@ -1,4 +1,7 @@
 ---
+import MyPortrait from "public/images/profile-picture/robert-damaceno-full-body.png";
+import MyProfilePicture from "public/images/profile-picture/robert-damaceno.png";
+
 import BaseLayout from "@ui/layouts/BaseLayout/BaseLayout.astro";
 
 import ArticlesSection from "@ui/organisms/ArticlesSection/ArticlesSection.astro";
@@ -14,45 +17,68 @@ const { articles, feedbacks } = Astro.props;
   pageTitle="Robert Damaceno"
   meta={{
     description:
-      "I'm fullstack software engineer, set in great challenges since my first day of work",
+      "Blog do Robert Damaceno, engenheiro fullstack e tech lead. Textos sobre IA no fluxo de desenvolvimento, code review, arquitetura e liderança técnica.",
     tags: [
       "Blog",
-      "Desenvolvedor",
-      "Developer",
-      "Desenvolvimento de Software",
-      "Programação",
-      "Desenvolvimento Web",
-      "Desenvolvimento Mobile",
-      "Front-end",
-      "Back-end",
-      "Full Stack",
-      "Banco de Dados",
-      "Segurança da Informação",
-      "Testes de Software",
-      "Metodologias Ágeis",
-      "DevOps",
+      "Robert Damaceno",
+      "Engenharia de Software",
+      "IA",
+      "Claude Code",
+      "Agentes de IA",
+      "Code Review",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "NestJS",
+      "Developer Experience",
       "Arquitetura de Software",
-      "Cloud Computing",
+      "Full Stack",
     ],
   }}
 >
-  <div class="flex flex-col gap-16 py-11 xs:gap-10 md:px-11">
-    <div class="flex items-center md:justify-center">
-      <div class="flex flex-col gap-4">
-        <p class="text-lg text-purple-main xs:text-xl">Olá, meu nome é</p>
+  <div class="wrap">
+    <section
+      class="grid gap-10 pb-16 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:items-end md:gap-16 md:pb-24 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]"
+    >
+      <div>
+        <img
+          src={MyProfilePicture.src}
+          alt=""
+          width="64"
+          height="64"
+          class="mb-7 h-16 w-16 rounded-full object-cover md:hidden"
+        />
 
-        <h1 class="text-xl font-black text-white-500 xs:text-3xl">
-          Robert Damaceno Santos.<br />Construindo coisas incríveis na internet.
+        <h1 class="display max-w-[15em]">
+          Oi, eu sou o Robert. Construo software e escrevo sobre como a IA tá
+          mudando esse trabalho.
         </h1>
 
-        <h2 class="text-sm font-bold text-white-500 md:text-base">
-          Sou um desenvolvedor fullstack, posto em grandes desafios desde<br
-          />meu primeiro dia de emprego.
-        </h2>
-      </div>
-    </div>
+        <p class="mt-7 max-w-[34rem] text-[1.15rem] leading-relaxed text-muted">
+          Sou engenheiro fullstack e tech lead na teceo, uma plataforma B2B de
+          vendas pra marcas de moda. Cuido da base que o resto da plataforma usa
+          e dos fluxos de IA do time de engenharia.
+        </p>
 
-    <div class="flex flex-col justify-between gap-16 xl:flex-row [&>*]:flex-1">
+        <p class="mt-7 flex flex-wrap gap-x-7 gap-y-2 font-medium">
+          <a class="lnk" href="/blog">Ler os escritos</a>
+          <a class="lnk" href="/about">Mais sobre mim</a>
+        </p>
+      </div>
+
+      <figure class="hidden md:block">
+        <img
+          src={MyPortrait.src}
+          width={MyPortrait.width}
+          height={MyPortrait.height}
+          alt="Robert de boné e cachecol verde e amarelo, numa rua com palmeiras"
+          class="aspect-[4/5] w-full rounded-lg object-cover object-top"
+          loading="eager"
+        />
+      </figure>
+    </section>
+
+    <div class="flex flex-col gap-20 md:gap-28">
       <ArticlesSection articles={articles} />
 
       <FeedbacksSection feedbacks={feedbacks} />

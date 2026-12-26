@@ -17,6 +17,15 @@ const NON_INDEXED_PATHS = ["/og/"];
 
 export default defineConfig({
   site: PUCLIC_BASE_URL,
+  markdown: {
+    shikiConfig: {
+      themes: {
+        light: "github-light",
+        dark: "github-dark",
+      },
+      wrap: false,
+    },
+  },
   vite: {
     plugins: [SVGInjectPlugin()],
   },

@@ -1,6 +1,4 @@
 ---
-import Button from "@ui/atoms/Button/Button";
-
 import { type Props } from "./feedbackCard.interface";
 
 const {
@@ -9,68 +7,61 @@ const {
   photoSrc,
   socialMediaData,
   id,
-  activeShowMoreButton = false,
   isToTruncate = false,
 } = Astro.props;
 
-const getFeedback = () => {
-  const REGEX_TO_REMOVE_LAST_SPACE = /\s+$/;
-  const MAX_CHARS_TO_TRUNCATE = 220;
+const MAX_CHARS_TO_TRUNCATE = 210;
 
+const getFeedback = () => {
   const needTruncate = feedback.length > MAX_CHARS_TO_TRUNCATE && isToTruncate;
 
   if (!needTruncate) return feedback;
 
-  const truncatedFeedback = `${feedback
-    .slice(0, MAX_CHARS_TO_TRUNCATE)
-    .replace(REGEX_TO_REMOVE_LAST_SPACE, "")}...`;
+  const truncated = feedback.slice(0, MAX_CHARS_TO_TRUNCATE);
+  const lastSpace = truncated.lastIndexOf(" ");
 
-  return truncatedFeedback;
+  return `${truncated.slice(0, lastSpace).replace(/[\s,.;:]+$/, "")}…`;
 };
 ---
 
-<article
-  id={id}
-  class="relative min-h-32 overflow-hidden rounded border-2 border-white-500 px-10 py-5"
->
-  <span class="absolute left-0 top-0 h-full w-2 bg-purple-main"></span>
+<figure id={id} class="flex flex-col gap-5">
+  <blockquote
+    class={`whitespace-pre-line ${
+      isToTruncate ? "text-[1.05rem]" : "text-[1.125rem]"
+    } leading-relaxed`}
+  >
+    {getFeedback()}
+    {
+      isToTruncate && feedback.length > MAX_CHARS_TO_TRUNCATE && (
+        <a
+          class="lnk ml-1 whitespace-nowrap text-[0.95rem] font-medium"
+          href={`/feedbacks#${name}`}
+        >
+          ler inteiro<span class="sr-only"> o feedback de {name}</span>
+        </a>
+      )
+    }
+  </blockquote>
 
-  <div class="flex flex-row gap-4">
+  <figcaption class="flex items-center gap-3">
     <img
       src={photoSrc}
-      alt={`Photo from ${name}`}
-      class="hidden h-16 min-h-16 w-16 min-w-16 rounded-full shadow-sm shadow-purple-main transition-all xs:block"
+      alt=""
+      width="40"
+      height="40"
+      loading="lazy"
+      class="h-10 w-10 rounded-full object-cover"
     />
-
-    <div class="flex flex-col gap-2 text-white-50">
-      <h3 class="text-xl font-bold xs:text-2xl">
-        {name}
-
-        <a
-          target="_blank"
-          href={socialMediaData.link}
-          rel="noopener noreferrer"
-          class="text-xs font-normal opacity-50"
-        >
-          {socialMediaData.username}
-        </a>
-      </h3>
-
-      <p class="whitespace-break-spaces text-xs font-medium">{getFeedback()}</p>
-
-      {
-        activeShowMoreButton && (
-          <Button
-            as="a"
-            size="xs"
-            class="mt-2"
-            variant="outline"
-            linkProps={{ href: `/feedbacks#${name}` }}
-          >
-            Veja mais
-          </Button>
-        )
-      }
-    </div>
-  </div>
-</article>
+    <span class="flex flex-col leading-tight">
+      <span class="font-semibold">{name}</span>
+      <a
+        class="quiet text-[0.92rem] text-muted"
+        href={socialMediaData.link}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {socialMediaData.username}
+      </a>
+    </span>
+  </figcaption>
+</figure>

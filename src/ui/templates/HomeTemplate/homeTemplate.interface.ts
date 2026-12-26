@@ -1,7 +1,8 @@
-import { type Props as ArticleCardProps } from "@ui/molecules/ArticleCard/articleCard.interface";
 import { type Props as FeedbackCardProps } from "@ui/molecules/FeedbackCard/feedbackCard.interface";
 
+import type { Props as PostListProps } from "@ui/organisms/PostList/postList.interface";
+
 export interface Props {
-  articles: ArticleCardProps[];
+  articles: PostListProps["posts"];
   feedbacks: FeedbackCardProps[];
 }

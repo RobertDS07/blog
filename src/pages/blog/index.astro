@@ -1,24 +1,12 @@
 ---
-import { getCollection } from "astro:content";
+import { getPosts, toListItem } from "@utils/posts";
 
 import ArticlesPreviewTemplate from "@ui/templates/ArticlesPreviewTemplate/ArticlesPreviewTemplate.astro";
 import { type Props as ArticlesPreviewTemplateProps } from "@ui/templates/ArticlesPreviewTemplate/articlesPreviewTemplate.interface";
 
-const postsEntries = await getCollection("posts");
-const postsSortedByCreatedAt = postsEntries.sort(
-  (postA, postB) =>
-    new Date(postA.data.createdAt).getTime() -
-    new Date(postB.data.createdAt).getTime(),
-);
+const posts = await getPosts();
 const formattedPostsToTemplate: ArticlesPreviewTemplateProps["articles"] =
-  postsSortedByCreatedAt.map((post) => ({
-    title: post.data.title,
-    summary: post.data.description,
-    minutesToRead: post.data.timeToReadInMinutes,
-    articleSlug: post.slug,
-    createdAt: post.data.createdAt,
-    tags: post.data.tags,
-  }));
+  posts.map(toListItem);
 ---
 
 <ArticlesPreviewTemplate articles={formattedPostsToTemplate} />

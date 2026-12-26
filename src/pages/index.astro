@@ -1,35 +1,29 @@
 ---
+import { getPosts, toListItem } from "@utils/posts";
 import { getCollection } from "astro:content";
 
 import HomeTemplate from "@ui/templates/HomeTemplate/HomeTemplate.astro";
 import { type Props as HomeTemplateProps } from "@ui/templates/HomeTemplate/homeTemplate.interface";
 
-const postsEntries = await getCollection("posts");
-const postsSortedByCreatedAt = postsEntries.sort(
-  (postA, postB) =>
-    new Date(postA.data.createdAt).getTime() -
-    new Date(postB.data.createdAt).getTime(),
-);
-const onlyFirstFourPosts = postsSortedByCreatedAt.slice(0, 4);
-const formattedPostsToHome: HomeTemplateProps["articles"] =
-  onlyFirstFourPosts.map((post) => ({
-    title: post.data.title,
-    summary: post.data.description,
-    articleSlug: post.slug,
-    tags: post.data.tags,
-    createdAt: post.data.createdAt,
-    minutesToRead: post.data.timeToReadInMinutes,
-  }));
+const HOME_POSTS_LIMIT = 6;
+const HOME_FEEDBACKS_LIMIT = 3;
+
+const posts = await getPosts();
+const formattedPostsToHome: HomeTemplateProps["articles"] = posts
+  .slice(0, HOME_POSTS_LIMIT)
+  .map(toListItem);
 
 const feedbacksEntries = await getCollection("feedbacks");
-const feedbacksSortedByCreatedAt = feedbacksEntries.sort(
-  (postA, postB) =>
-    new Date(postA.data.createdAt).getTime() -
-    new Date(postB.data.createdAt).getTime(),
-);
-const onlyFirstFourFeedbacks = feedbacksSortedByCreatedAt.slice(0, 4);
+const homeFeedbacks = feedbacksEntries
+  .sort(
+    (feedbackA, feedbackB) =>
+      new Date(feedbackA.data.createdAt).getTime() -
+      new Date(feedbackB.data.createdAt).getTime(),
+  )
+  .slice(0, HOME_FEEDBACKS_LIMIT);
+
 const formattedFeedbackToHome: HomeTemplateProps["feedbacks"] =
-  onlyFirstFourFeedbacks.map((feedback) => ({
+  homeFeedbacks.map((feedback) => ({
     feedback: feedback.data.feedback,
     name: feedback.data.name,
     photoSrc: feedback.data.photoUrl,

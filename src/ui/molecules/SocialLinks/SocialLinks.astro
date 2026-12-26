@@ -1,0 +1,24 @@
+---
+import { SOCIAL_LINKS } from "./const";
+import { type Props } from "./socialLinks.interface";
+
+const { class: className = "" } = Astro.props;
+---
+
+<ul class={`flex flex-wrap gap-x-5 gap-y-1 ${className}`}>
+  {
+    SOCIAL_LINKS.map((link) => (
+      <li>
+        <a
+          class="quiet inline-block py-2"
+          href={link.href}
+          {...(link.external
+            ? { target: "_blank", rel: "noopener noreferrer me" }
+            : {})}
+        >
+          {link.text}
+        </a>
+      </li>
+    ))
+  }
+</ul>

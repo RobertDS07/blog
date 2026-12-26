@@ -1,7 +1,4 @@
 ---
-import Button from "@ui/atoms/Button/Button";
-import Icon from "@ui/atoms/Icon/Icon";
-
 import FeedbackCard from "@ui/molecules/FeedbackCard/FeedbackCard.astro";
 
 import { type Props } from "./feedbacksSection.interface";
@@ -9,34 +6,25 @@ import { type Props } from "./feedbacksSection.interface";
 const { feedbacks } = Astro.props;
 ---
 
-<section class="flex flex-col gap-8">
-  <div class="flex justify-between">
-    <h2
-      class="w-auto self-center text-2xl font-bold text-white-500 xs:text-3xl"
-    >
-      Feedbacks
+<section
+  aria-labelledby="feedbacks"
+  class="grid gap-6 border-t-2 border-ink pt-6 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-16"
+>
+  <div>
+    <h2 id="feedbacks" class="text-[1.35rem] font-semibold tracking-[-0.015em]">
+      Quem trabalhou comigo
     </h2>
-
-    <Button
-      as="a"
-      class="text-xs xs:text-sm"
-      linkProps={{ href: "/feedbacks" }}
-    >
-      Mostrar mais
-      <Icon type="heart" class="hidden xs:block" />
-    </Button>
+    <p class="mt-1 text-[0.95rem] text-muted">
+      <a class="quiet inline-block py-1" href="/feedbacks">Todos os feedbacks</a
+      >
+    </p>
   </div>
 
-  {
-    feedbacks.map((feedback) => (
-      <FeedbackCard
-        isToTruncate={true}
-        activeShowMoreButton={true}
-        name={feedback.name}
-        feedback={feedback.feedback}
-        photoSrc={feedback.photoSrc}
-        socialMediaData={feedback.socialMediaData}
-      />
-    ))
-  }
+  <div class="grid gap-x-12 gap-y-12 pt-2 lg:grid-cols-3">
+    {
+      feedbacks.map((feedback) => (
+        <FeedbackCard isToTruncate={true} {...feedback} />
+      ))
+    }
+  </div>
 </section>

@@ -1,15 +1,5 @@
-import { type Props as ArticleCardProps } from "../../molecules/ArticleCard/articleCard.interface";
+import type { Props as PostListProps } from "@ui/organisms/PostList/postList.interface";
 
 export interface Props {
-  articles: Array<
-    Pick<
-      ArticleCardProps,
-      | "summary"
-      | "title"
-      | "articleSlug"
-      | "tags"
-      | "createdAt"
-      | "minutesToRead"
-    >
-  >;
+  articles: PostListProps["posts"];
 }

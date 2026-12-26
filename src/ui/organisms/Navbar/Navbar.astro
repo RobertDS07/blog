@@ -1,44 +1,55 @@
 ---
-import Button from "@ui/atoms/Button/Button";
-
 import { NAV_DATA, RESUME_LINK } from "./const";
-import type { NavData } from "./navbar.interface";
 import { type Props } from "./navbar.interface";
 
 const { selectedLink } = Astro.props;
-
-const verifyIfIsSelected = (navData: NavData) => navData.id === selectedLink;
 ---
 
-<nav class="flex gap-1">
-  {
-    NAV_DATA.map((navData, index) => {
-      const isSelected = verifyIfIsSelected(navData);
-
-      return (
-        <Button
-          as="a"
-          class={`${isSelected ? "text-purple-main" : ""}`}
-          linkProps={{ href: navData.href }}
-        >
-          <span class="slashed-zero text-purple-main">0{index + 1}.</span>{" "}
-          {navData.text}
-          {isSelected && (
-            <div class="absolute bottom-0 left-0 flex h-1/4 w-full items-center justify-center">
-              <div class="h-1/2 w-1/3 rounded bg-purple-main" />
-            </div>
-          )}
-        </Button>
-      );
-    })
-  }
-
-  <Button
-    variant="outline"
-    class="ml-4"
-    as="a"
-    linkProps={{ href: RESUME_LINK, target: "_blank" }}
+<header
+  class="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-1 pt-6 md:pt-9"
+>
+  <a
+    href="/"
+    class="quiet -ml-1 inline-block px-1 py-2.5 text-[1.0625rem] font-semibold tracking-[-0.01em]"
+    aria-current={selectedLink === "HOME" ? "page" : undefined}
   >
-    Resume
-  </Button>
-</nav>
+    Robert Damaceno
+  </a>
+
+  <nav aria-label="Principal">
+    <ul
+      class="-mx-2 flex flex-wrap items-center gap-x-3 text-[0.98rem] xs:gap-x-5"
+    >
+      {
+        NAV_DATA.map((navData) => {
+          const isSelected = navData.id === selectedLink;
+
+          return (
+            <li>
+              <a
+                href={navData.href}
+                class={`inline-block px-2 py-2.5 ${
+                  isSelected ? "nav-current" : "quiet"
+                }`}
+                aria-current={isSelected ? "page" : undefined}
+              >
+                {navData.text}
+              </a>
+            </li>
+          );
+        })
+      }
+      <li>
+        <a
+          href={RESUME_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="quiet inline-block px-2 py-2.5"
+        >
+          Currículo <span aria-hidden="true">↗</span>
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

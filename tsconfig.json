@@ -15,7 +15,8 @@
       "@ui/*": ["src/ui/*"],
       "@css/*": ["src/css/*"],
       "@page/*": ["src/page/*"],
-      "@public/*": ["public/*"]
+      "@public/*": ["public/*"],
+      "@utils/*": ["src/utils/*"]
     }
   },
 }

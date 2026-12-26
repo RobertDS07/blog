@@ -1,25 +1,40 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import {
+  getMinutesToRead,
+  getPosts,
+  toListItem,
+  type Post,
+} from "@utils/posts";
 
 import BlogPostTemplate from "@ui/templates/BlogPostTemplate/BlogPostTemplate.astro";
 
-type Props = CollectionEntry<"posts">;
+type Props = { post: Post; otherPosts: ReturnType<typeof toListItem>[] };
 
-const { render, ...postProps } = Astro.props;
+const { post, otherPosts } = Astro.props;
+const { render, ...postProps } = post;
 const { Content } = await render();
 
 export const getStaticPaths = async () => {
-  const blogPostsProps = await getCollection("posts");
+  const OTHER_POSTS_LIMIT = 3;
+  const posts = await getPosts();
 
-  const blogStaticPaths = blogPostsProps.map((props) => ({
-    params: { slug: props.slug },
-    props: props,
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      otherPosts: posts
+        .filter((otherPost) => otherPost.slug !== post.slug)
+        .slice(0, OTHER_POSTS_LIMIT)
+        .map(toListItem),
+    },
   }));
-
-  return blogStaticPaths;
 };
 ---
 
-<BlogPostTemplate {...postProps}>
+<BlogPostTemplate
+  {...postProps}
+  minutesToRead={getMinutesToRead(post)}
+  otherPosts={otherPosts}
+>
   <Content />
 </BlogPostTemplate>

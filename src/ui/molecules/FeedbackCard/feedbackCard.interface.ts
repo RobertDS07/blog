@@ -1,14 +1,11 @@
-interface SocialMediaData {
-  link: string;
-  username: string;
-}
-
 export interface Props {
+  id?: string;
   name: string;
   feedback: string;
   photoSrc: string;
-  socialMediaData: SocialMediaData;
-  id?: string;
+  socialMediaData: {
+    username: string;
+    link: string;
+  };
   isToTruncate?: boolean;
-  activeShowMoreButton?: boolean;
 }

@@ -1,74 +1,146 @@
 ---
-import { format } from "date-fns";
+import { formatLongDate, toISODate } from "@utils/date";
 import MyProfilePicture from "public/images/profile-picture/robert-damaceno.png";
 
-import Breadcrumb from "@ui/molecules/Breadcrumb/Breadcrumb";
+import BaseLayout from "@ui/layouts/BaseLayout/BaseLayout.astro";
 
-import BaseLayout from "../../layouts/BaseLayout/BaseLayout.astro";
+import PostListItem from "@ui/molecules/PostListItem/PostListItem.astro";
+
 import { type Props } from "./blogPostTemplate.interface";
 
-
-const { data, slug } = Astro.props;
+const { data, minutesToRead, otherPosts } = Astro.props;
 ---
 
 <BaseLayout
   pageTitle={data.title}
   selectedNavLink="BLOG"
+  noIndex={data.draft}
   meta={{
     description: data.description,
     tags: data.tags,
+    type: "article",
+    publishedAt: toISODate(data.createdAt),
   }}
 >
-  <div class="flex flex-col gap-11 py-10 md:py-16 xl:px-28 xl:py-11">
-    <div class="flex flex-col gap-5">
-      <Breadcrumb
-        links={[
-          { href: "/", text: "Home" },
-          { href: "/blog", text: "Blog" },
-          { href: `/blog/${slug}`, text: data.title },
-        ]}
-      />
+  <article
+    class="wrap grid gap-x-16 gap-y-8 pt-8 md:grid-cols-[12rem_minmax(0,38rem)] md:pt-16"
+  >
+    <div class="md:row-span-2">
+      <a class="quiet inline-block py-2 text-[0.95rem] text-muted" href="/blog">
+        <span aria-hidden="true">←</span> Escritos
+      </a>
 
-      <div class="flex flex-row gap-4">
-        <img
-          src={MyProfilePicture.src}
-          alt="Photo from Robert Damaceno"
-          class="hidden h-16 min-h-16 w-16 min-w-16 rounded-full min-[376px]:block"
-        />
-
-        <div class="flex flex-col gap-2 text-white-50">
-          <h3 class="text-xl font-bold xs:text-2xl">
-            Robert Damaceno
-
-            <a
-              target="_blank"
-              href={import.meta.env.PUCLIC_MY_TWITTER_URL}
-              rel="noopener noreferrer"
-              class="text-xs font-normal opacity-50"
+      <dl
+        class="mt-6 hidden flex-col gap-4 text-[0.95rem] text-muted md:sticky md:top-8 md:flex"
+      >
+        <div>
+          <dt class="sr-only">Publicado em</dt>
+          <dd>
+            <time datetime={toISODate(data.createdAt)}
+              >{formatLongDate(data.createdAt)}</time
             >
-              @bugextreme1
-            </a>
-          </h3>
-
-          <p class="text-xs font-medium">
-            Posted on {format(new Date(data.createdAt), "MMM. dd, yyyy")}
-
-            <br />
-
-            {data.timeToReadInMinutes} min
-          </p>
+          </dd>
         </div>
-      </div>
+        <div>
+          <dt class="sr-only">Tempo de leitura</dt>
+          <dd>{minutesToRead} min de leitura</dd>
+        </div>
+        {
+          data.tags.length > 0 && (
+            <div>
+              <dt class="sr-only">Assuntos</dt>
+              <dd class="flex flex-wrap gap-x-3 gap-y-1">
+                {data.tags.map((tag) => (
+                  <span>#{tag}</span>
+                ))}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
     </div>
 
-    <h1 class="text-center text-3xl font-bold text-white-0">
-      {data.title}
-    </h1>
+    <header>
+      {
+        data.draft && (
+          <p class="mb-6 inline-block rounded bg-mark px-2 py-0.5 text-[13px] font-semibold text-[#141413]">
+            Rascunho, ainda não publicado
+          </p>
+        )
+      }
 
-    <img src={data.imageUrl} class="h-max max-h-96 w-max self-center" />
+      <h1 class="display">{data.title}</h1>
 
-    <article class="prose prose-invert max-w-none xl:px-3">
-      <slot />
-    </article>
-  </div>
+      <p class="mt-5 text-[1.2rem] leading-relaxed text-muted">
+        {data.description}
+      </p>
+
+      <p class="mt-5 text-[0.95rem] text-muted md:hidden">
+        <time datetime={toISODate(data.createdAt)}
+          >{formatLongDate(data.createdAt)}</time
+        > · {minutesToRead} min de leitura
+      </p>
+    </header>
+
+    <div class="md:col-start-2">
+      {
+        data.imageUrl && (
+          <img
+            src={data.imageUrl}
+            alt=""
+            class="mb-10 max-h-[26rem] w-full rounded-lg object-cover"
+          />
+        )
+      }
+
+      <div class="prose max-w-none">
+        <slot />
+      </div>
+
+      <footer class="mt-16 flex flex-col gap-14">
+        <div class="flex items-start gap-4 border-t-2 border-ink pt-6">
+          <img
+            src={MyProfilePicture.src}
+            alt=""
+            width="56"
+            height="56"
+            class="h-14 w-14 rounded-full object-cover"
+          />
+          <p class="text-muted">
+            <span class="font-semibold text-ink">Robert Damaceno</span> é engenheiro
+            fullstack e tech lead na teceo. Quer trocar uma ideia sobre esse texto?
+            Me chama no <a
+              class="lnk text-ink"
+              href={import.meta.env.PUCLIC_MY_LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer">LinkedIn</a
+            > ou no <a
+              class="lnk text-ink"
+              href={import.meta.env.PUCLIC_MY_TWITTER_URL}
+              target="_blank"
+              rel="noopener noreferrer">X</a
+            >.
+          </p>
+        </div>
+
+        {
+          otherPosts.length > 0 && (
+            <section aria-labelledby="mais-escritos">
+              <h2
+                id="mais-escritos"
+                class="text-[1.35rem] font-semibold tracking-[-0.015em]"
+              >
+                Mais escritos
+              </h2>
+              <ul class="mt-2 divide-y divide-line border-b border-line">
+                {otherPosts.map((post) => (
+                  <PostListItem {...post} />
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </footer>
+    </div>
+  </article>
 </BaseLayout>
