@@ -17,8 +17,8 @@ const feedbacksEntries = await getCollection("feedbacks");
 const homeFeedbacks = feedbacksEntries
   .sort(
     (feedbackA, feedbackB) =>
-      new Date(feedbackA.data.createdAt).getTime() -
-      new Date(feedbackB.data.createdAt).getTime(),
+      new Date(feedbackB.data.createdAt).getTime() -
+      new Date(feedbackA.data.createdAt).getTime(),
   )
   .slice(0, HOME_FEEDBACKS_LIMIT);
 
