@@ -3,7 +3,7 @@ title: 'Compor skills vale mais do que ter mais skills'
 description: 'Um bug que o agente não resolveu sozinho, a desistência honesta dele e o que isso me ensinou sobre fazer skill chamar skill.'
 tags: ['ia', 'agentes', 'skills']
 createdAt: '2026/12/26'
-draft: true
+draft: false
 ---
 
 Tem uma ideia que vinha amadurecendo na minha cabeça e que um caso recente ilustrou perfeitamente: **o salto não tá em ter mais skills, tá em compor as que você já tem.**

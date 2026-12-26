@@ -3,7 +3,7 @@ title: 'Como dar conta de muitos contextos ao mesmo tempo'
 description: 'Hábitos simples pra externalizar a memória e acompanhar vários projetos, PRs e decisões em paralelo sem virar bola de neve.'
 tags: ['produtividade', 'rotina', 'ia']
 createdAt: '2026/12/26'
-draft: true
+draft: false
 ---
 
 Tava matutando sobre uma coisa que parece besta, mas que faz uma diferença gigante no dia a dia: **gestão de contexto**.

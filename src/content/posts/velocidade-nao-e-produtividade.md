@@ -3,7 +3,7 @@ title: 'Velocidade não é produtividade, e cautela também não'
 description: 'Rodar mais tasks e gastar mais tokens não é produtividade. Mas deixar a ferramenta ociosa também não é cuidado. Onde eu acho que tá o meio-termo.'
 tags: ['ia', 'produtividade']
 createdAt: '2026/12/26'
-draft: true
+draft: false
 ---
 
 A gente vive um momento muito interessante com IA. São ferramentas que genuinamente ajudam, que aceleram coisas que antes levavam horas, e eu sou super a favor do uso delas, claramente. Só que tem um padrão se consolidando na indústria que vale a gente ficar de olho pra não cair nele também:
